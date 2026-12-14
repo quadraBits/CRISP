@@ -25,7 +25,7 @@ from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg
 import CRISP_CORE_V4 as crisp
 
 title = "CRISP"
-version = "1.0.1"
+version = "1.0.2"
 year = "2025"
 license_type = "GPL-3.0"
 dev_mode = True

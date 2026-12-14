@@ -179,6 +179,7 @@ def consistency_check(individual_posteriors, parameter_table, new_case):
     for var in parameter_table['metric_vars']:
         val = new_case.iloc[0][var]
         if val is not None and not pd.isna(val):
+            val = np.exp(val) if var == "MT1: med.-lat. width of the head" else val
             if val > var_upper_border[var] or val < var_lower_border[var]:
                 warning_str = warning_str + f"Warning: {var} outside of 3 SDs\n"
 
@@ -392,7 +393,7 @@ def calculate_single(raw_data):
 # Return dataframe
 def calculate_file(excel_part2, cases_raw):
     # Log-Transformation
-    excel_part2["MT1: med.-lat. Width of the head"] = np.log(excel_part2["MT1: med.-lat. Width of the head"])
+    excel_part2["MT1: med.-lat. width of the head"] = np.log(excel_part2["MT1: med.-lat. width of the head"])
 
     posterior_all = []
     warnings = []
